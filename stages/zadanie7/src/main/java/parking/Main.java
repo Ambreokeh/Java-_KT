@@ -8,9 +8,6 @@ import parking.service.ParkingService;
 import parking.service.SimClock;
 import parking.ui.MainWindow;
 
-/**
- * Точка входа. Создаёт объекты и показывает окно.
- */
 public class Main extends Application {
 
     private ParkingService service;
@@ -27,7 +24,6 @@ public class Main extends Application {
         stage.show();
     }
 
-    /** JavaFX вызывает этот метод при закрытии окна. */
     @Override
     public void stop() {
         service.shutdown(); // записываем промежуточный итог дня
