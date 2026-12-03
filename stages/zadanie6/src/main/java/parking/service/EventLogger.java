@@ -12,11 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Журнал событий: каждая строка сразу пишется в текстовый файл
- * и отправляется "слушателю" (окно сообщений на экране).
- * Каждый запуск создаёт НОВЫЙ файл в папке logs, старые не трогаются.
- */
 public class EventLogger {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy");
@@ -36,7 +31,6 @@ public class EventLogger {
         file = Path.of("logs", "parking_" + stamp + ".txt");
     }
 
-    /** Подключает окно сообщений. Строки, уже попавшие в журнал, показываются сразу. */
     public void setListener(Consumer<String> listener) {
         this.listener = listener;
         for (String line : history) {
@@ -44,12 +38,10 @@ public class EventLogger {
         }
     }
 
-    /** Строка вида: "01.01.2027 08:00:00. текст" */
     public void log(LocalDateTime time, String text) {
         writeLine(TimeFormat.format(time) + ". " + text);
     }
 
-    /** Строка вида: "02.01.2027. Начало записей нового дня." */
     public void logDayStart(LocalDate day) {
         writeLine(day.format(DATE) + ". Начало записей нового дня.");
     }
