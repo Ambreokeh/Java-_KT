@@ -5,7 +5,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import parking.ui.ParkingPane;
 
-/** Точка входа. Задание 1: показываем только парковку и поле машин. */
 public class Main extends Application {
 
     @Override
