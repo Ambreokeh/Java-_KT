@@ -7,9 +7,6 @@ import parking.model.ParkingLot;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-/**
- * ЗАДАНИЕ 4. При выезде оплату считает FeeCalculator.
- */
 public class ParkingService {
 
     private final SimClock clock;
