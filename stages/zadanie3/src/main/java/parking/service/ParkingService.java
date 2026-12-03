@@ -6,9 +6,6 @@ import parking.model.ParkingLot;
 
 import java.time.LocalDateTime;
 
-/**
- * ЗАДАНИЕ 3. Теперь все события используют УЧЕБНОЕ время (clock.now()).
- */
 public class ParkingService {
 
     private final SimClock clock;
@@ -28,7 +25,7 @@ public class ParkingService {
         if (car == null) {
             return null;
         }
-        int fee = 0; // расчёт оплаты появится в Задании 4
+        int fee = 0;
         return new ExitResult(car, now, fee);
     }
 
