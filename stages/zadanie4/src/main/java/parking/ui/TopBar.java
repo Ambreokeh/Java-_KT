@@ -10,10 +10,6 @@ import javafx.scene.text.FontWeight;
 import parking.service.ParkingService;
 import parking.service.TimeFormat;
 
-/**
- * Верхняя строка. Задание 3: справа вверху учебные дата и время.
- * (Счётчики и выручка появятся в Задании 5.)
- */
 public class TopBar extends HBox {
 
     private final ParkingService service;
@@ -33,7 +29,6 @@ public class TopBar extends HBox {
         update();
     }
 
-    /** Обновляет надпись с часами. Вызывается по таймеру. */
     public void update() {
         clockLabel.setText(TimeFormat.format(service.getClock().now()));
     }
