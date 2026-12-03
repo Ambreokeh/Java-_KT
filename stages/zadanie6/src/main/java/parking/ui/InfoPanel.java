@@ -12,9 +12,6 @@ import parking.service.ParkingService;
 
 import java.time.Duration;
 
-/**
- * Панель справа: данные о выбранном месте, итог выезда или подсказка.
- */
 public class InfoPanel extends VBox {
 
     private final ParkingService service;
@@ -38,13 +35,11 @@ public class InfoPanel extends VBox {
         getChildren().addAll(title, text);
     }
 
-    /** Показать данные занятого места (обновляются каждую 0,1 с через refresh). */
     public void showSpot(int spotNumber) {
         selectedSpot = spotNumber;
         refresh();
     }
 
-    /** Показать итог выезда. */
     public void showExit(ExitResult r) {
         selectedSpot = 0;
         text.setText("Машина выехала\n\n"
@@ -55,13 +50,11 @@ public class InfoPanel extends VBox {
                 + "Оплачено: " + r.fee() + " ₽");
     }
 
-    /** Показать обычное сообщение (например, "место занято"). */
     public void showMessage(String message) {
         selectedSpot = 0;
         text.setText(message);
     }
 
-    /** Обновляет длительность и стоимость, пока выбрано занятое место. */
     public void refresh() {
         if (selectedSpot == 0) {
             return;
