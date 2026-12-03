@@ -2,11 +2,6 @@ package parking.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Состояние парковки: какие места заняты и кем.
- * Здесь НЕТ ни интерфейса, ни денег - только места и машины.
- * Места нумеруются с 1 до 20.
- */
 public class ParkingLot {
 
     public static final int SPOT_COUNT = 20;
@@ -19,7 +14,6 @@ public class ParkingLot {
         return spots[spotNumber] == null;
     }
 
-    /** Ставит машину на место. Возвращает false, если место занято. */
     public boolean park(String plate, int spotNumber, LocalDateTime entryTime) {
         if (!isFree(spotNumber)) {
             return false;
@@ -28,7 +22,6 @@ public class ParkingLot {
         return true;
     }
 
-    /** Убирает машину с места и возвращает её (или null, если место было пустым). */
     public ParkedCar remove(int spotNumber) {
         ParkedCar car = spots[spotNumber];
         spots[spotNumber] = null;
