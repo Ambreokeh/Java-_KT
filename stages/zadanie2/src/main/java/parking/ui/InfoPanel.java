@@ -8,10 +8,6 @@ import javafx.scene.text.FontWeight;
 import parking.model.ExitResult;
 import parking.service.TimeFormat;
 
-/**
- * Панель справа: сообщения пользователю.
- * (Выбор занятого места с ценой появится в Задании 5.)
- */
 public class InfoPanel extends VBox {
 
     private final Label title = new Label("Информация");
@@ -31,12 +27,10 @@ public class InfoPanel extends VBox {
         getChildren().addAll(title, text);
     }
 
-    /** Показать обычное сообщение (например, "место занято"). */
     public void showMessage(String message) {
         text.setText(message);
     }
 
-    /** Показать итог выезда. */
     public void showExit(ExitResult r) {
         text.setText("Машина выехала\n\n"
                 + "Автомобиль: " + r.car().plate() + "\n"
