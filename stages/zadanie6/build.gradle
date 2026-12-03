@@ -10,13 +10,11 @@ repositories {
     mavenCentral()
 }
 
-// Подключаем JavaFX (нужен только модуль controls)
 javafx {
     version = '21'
     modules = ['javafx.controls']
 }
 
-// Главный класс, с которого стартует программа
 application {
     mainClass = 'parking.Main'
     applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
