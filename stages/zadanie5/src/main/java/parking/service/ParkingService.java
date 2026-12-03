@@ -9,9 +9,6 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * ЗАДАНИЕ 5. Добавились статистика (счётчики, выручка) и смена суток.
- */
 public class ParkingService {
 
     private final SimClock clock;
@@ -45,12 +42,10 @@ public class ParkingService {
         return new ExitResult(car, now, fee);
     }
 
-    /** Сколько машина должна заплатить, если уедет прямо сейчас. */
     public int currentFee(ParkedCar car) {
         return FeeCalculator.calculate(Duration.between(car.entryTime(), clock.now()));
     }
-
-    /** Если наступили новые сутки - обнуляем счётчики за сутки (выручка за запуск остаётся). */
+    
     public void checkNewDay() {
         LocalDate today = clock.now().toLocalDate();
         while (currentDay.isBefore(today)) {
