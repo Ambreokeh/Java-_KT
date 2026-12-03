@@ -10,13 +10,8 @@ import parking.service.PlateGenerator;
 
 import java.util.Random;
 
-/**
- * ЗАДАНИЕ 1. Рисуем парковку (20 мест) и поле с 12 автомобилями.
- * Пока машины только стоят на месте: перетаскивание появится в Задании 2.
- */
 public class ParkingPane extends Pane {
 
-    // ===== БЛОК 1. Размеры и положение (всё в одном месте, легко менять) =====
     private static final double SPOT_W = 120;
     private static final double SPOT_H = 68;
     private static final int SPOT_COLUMNS = 5;                       // 5 колонок x 4 ряда = 20 мест
@@ -49,7 +44,6 @@ public class ParkingPane extends Pane {
         }
     }
 
-    // ===== БЛОК 3. Рисуем фон =====
     private void drawField() {
         Rectangle field = new Rectangle(FIELD_X - 10, FIELD_Y - 5,
                 FIELD_COLUMNS * FIELD_SLOT_W + 20, 2 * FIELD_SLOT_H + 10);
@@ -84,19 +78,14 @@ public class ParkingPane extends Pane {
         }
     }
 
-    // ===== БЛОК 4. Вычисление координат =====
-    /** Левый край места с номером n (нумерация с 1). */
     private double spotX(int n) {
         return PARK_X + ((n - 1) % SPOT_COLUMNS) * SPOT_W;
     }
 
-    /** Верхний край места с номером n. */
     private double spotY(int n) {
         return PARK_Y + ((n - 1) / SPOT_COLUMNS) * SPOT_H;
     }
 
-    // ===== БЛОК 5. Создание машины в ячейке поля =====
-    /** Создаёт новую машину со случайным номером и ставит её в ячейку поля (0..11). */
     private void addCarToField(int slot) {
         CarView car = new CarView(plates.next(), carColors[random.nextInt(carColors.length)]);
         car.setFieldSlot(slot);
