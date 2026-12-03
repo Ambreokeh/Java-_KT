@@ -5,10 +5,6 @@ import parking.service.FeeCalculator;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-/**
- * Проверочные расчёты из задания. Запускается отдельно (зелёный треугольник
- * рядом с main) и печатает таблицу "ожидалось / получилось".
- */
 public class FeeCheck {
 
     public static void main(String[] args) {
