@@ -8,10 +8,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 
-/**
- * Внешний вид машины (вид сверху) + данные, нужные для перетаскивания.
- * Это StackPane: все элементы лежат стопкой по центру друг на друге.
- */
 public class CarView extends StackPane {
 
     public static final double WIDTH = 100;
