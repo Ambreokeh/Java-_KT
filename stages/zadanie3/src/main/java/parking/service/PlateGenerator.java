@@ -4,10 +4,6 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
-/**
- * Генерирует случайные номера разных форматов.
- * Номера не повторяются в пределах одного запуска.
- */
 public class PlateGenerator {
 
     private static final String RU_LETTERS = "АВЕКМНОРСТУХ";
