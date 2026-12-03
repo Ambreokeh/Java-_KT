@@ -12,9 +12,6 @@ import parking.model.Statistics;
 import parking.service.TimeFormat;
 import parking.service.ParkingService;
 
-/**
- * Верхняя строка: счётчики и выручка слева, учебные дата и время справа.
- */
 public class TopBar extends HBox {
 
     private final ParkingService service;
@@ -45,7 +42,6 @@ public class TopBar extends HBox {
         update();
     }
 
-    /** Обновляет все надписи. Вызывается по таймеру. */
     public void update() {
         ParkingLot lot = service.getLot();
         Statistics stats = service.getStats();
