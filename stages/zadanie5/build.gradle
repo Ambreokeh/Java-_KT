@@ -10,19 +10,16 @@ repositories {
     mavenCentral()
 }
 
-// Подключаем JavaFX (нужен только модуль controls)
 javafx {
     version = '21'
     modules = ['javafx.controls']
 }
 
-// Главный класс, с которого стартует программа
 application {
     mainClass = 'parking.Main'
     applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8']
 }
 
-// Чтобы русские буквы в коде компилировались правильно
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
