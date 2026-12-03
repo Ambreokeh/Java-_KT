@@ -9,10 +9,6 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * "Мозг" программы. Склеивает вместе парковку, часы, оплату, статистику и журнал.
- * Интерфейс обращается только к этому классу и сам ничего не считает.
- */
 public class ParkingService {
 
     private final SimClock clock;
@@ -28,7 +24,6 @@ public class ParkingService {
         logger.logDayStart(currentDay);
     }
 
-    /** Въезд. Возвращает true, если машина встала на место. */
     public boolean enter(String plate, int spotNumber) {
         checkNewDay();
         LocalDateTime now = clock.now();
@@ -40,7 +35,6 @@ public class ParkingService {
         return true;
     }
 
-    /** Выезд. Освобождает место, считает оплату и записывает её ровно один раз. */
     public ExitResult exit(int spotNumber) {
         checkNewDay();
         LocalDateTime now = clock.now();
@@ -55,16 +49,10 @@ public class ParkingService {
         return new ExitResult(car, now, fee);
     }
 
-    /** Сколько машина должна заплатить, если уедет прямо сейчас. */
     public int currentFee(ParkedCar car) {
         return FeeCalculator.calculate(Duration.between(car.entryTime(), clock.now()));
     }
-
-    /**
-     * Если наступил новый день - подводит итог прошедшего дня в журнале.
-     * Цикл while нужен на случай перемотки времени: пропущенные дни
-     * (в том числе без выручки) тоже попадут в журнал.
-     */
+    
     public void checkNewDay() {
         LocalDate today = clock.now().toLocalDate();
         while (currentDay.isBefore(today)) {
@@ -75,7 +63,6 @@ public class ParkingService {
         }
     }
 
-    /** Вызывается при закрытии окна: записывает промежуточный итог дня. */
     public void shutdown() {
         logger.log(clock.now(), "Промежуточный итог дня: " + summary());
     }
