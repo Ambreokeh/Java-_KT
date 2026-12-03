@@ -5,9 +5,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import parking.service.ParkingService;
 
-/**
- * Собирает главное окно: слева парковка, справа панель сообщений.
- */
 public class MainWindow {
 
     private final ParkingService service;
