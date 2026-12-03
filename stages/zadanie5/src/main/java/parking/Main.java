@@ -7,7 +7,6 @@ import parking.service.ParkingService;
 import parking.service.SimClock;
 import parking.ui.MainWindow;
 
-/** Точка входа. Задание 5: сервис создаётся вместе с учебными часами. */
 public class Main extends Application {
 
     @Override
