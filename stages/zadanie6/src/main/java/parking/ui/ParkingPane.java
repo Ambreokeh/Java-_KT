@@ -17,13 +17,8 @@ import parking.service.PlateGenerator;
 
 import java.util.Random;
 
-/**
- * Главная рабочая область: поле автомобилей сверху, парковка снизу.
- * Здесь рисуются места и обрабатывается перетаскивание мышью.
- */
 public class ParkingPane extends Pane {
 
-    // ===== БЛОК 1. Размеры и положение (всё в одном месте, легко менять) =====
     private static final double SPOT_W = 120;
     private static final double SPOT_H = 68;
     private static final int SPOT_COLUMNS = 5;                       // 5 колонок x 4 ряда = 20 мест
@@ -39,10 +34,8 @@ public class ParkingPane extends Pane {
     private static final double FIELD_SLOT_W = 110;
     private static final double FIELD_SLOT_H = 70;
 
-    // Границы парковки. Выезд = машина полностью вышла за этот прямоугольник.
     private final Bounds parkingBounds = new BoundingBox(PARK_X, PARK_Y, PARK_W, PARK_H);
 
-    // ===== БЛОК 2. Поля класса =====
     private final ParkingService service;
     private final InfoPanel infoPanel;
     private final PlateGenerator plates = new PlateGenerator();
@@ -63,8 +56,6 @@ public class ParkingPane extends Pane {
             addCarToField(slot);
         }
     }
-
-    // ===== БЛОК 3. Рисуем фон =====
     private void drawField() {
         Rectangle field = new Rectangle(FIELD_X - 10, FIELD_Y - 5,
                 FIELD_COLUMNS * FIELD_SLOT_W + 20, 2 * FIELD_SLOT_H + 10);
@@ -98,19 +89,14 @@ public class ParkingPane extends Pane {
             getChildren().add(number);
         }
     }
-
-    // ===== БЛОК 4. Вычисление координат =====
-    /** Левый край места с номером n (нумерация с 1). */
     private double spotX(int n) {
         return PARK_X + ((n - 1) % SPOT_COLUMNS) * SPOT_W;
     }
 
-    /** Верхний край места с номером n. */
     private double spotY(int n) {
         return PARK_Y + ((n - 1) / SPOT_COLUMNS) * SPOT_H;
     }
 
-    /** Возвращает номер места, внутри которого находится точка (x, y), или 0. */
     private int findSpotAt(double x, double y) {
         for (int n = 1; n <= ParkingLot.SPOT_COUNT; n++) {
             boolean insideX = x >= spotX(n) && x < spotX(n) + SPOT_W;
@@ -121,8 +107,7 @@ public class ParkingPane extends Pane {
         }
         return 0;
     }
-
-    // ===== БЛОК 5. Создание машин на поле =====
+    
     private void addCarToField(int slot) {
         CarView car = new CarView(plates.next(), carColors[random.nextInt(carColors.length)]);
         car.setFieldSlot(slot);
@@ -143,8 +128,6 @@ public class ParkingPane extends Pane {
         car.setLayoutY(car.getHomeY());
     }
 
-    // ===== БЛОК 6. Реакция на мышь =====
-    /** Кнопку нажали: запоминаем, за какую точку схватили машину. */
     private void onPressed(CarView car, MouseEvent e) {
         if (e.getButton() != MouseButton.PRIMARY) return;
         Point2D p = sceneToLocal(e.getSceneX(), e.getSceneY());
@@ -156,7 +139,6 @@ public class ParkingPane extends Pane {
         }
     }
 
-    /** Мышь двигается с зажатой кнопкой: машина едет за курсором. */
     private void onDragged(CarView car, MouseEvent e) {
         if (e.getButton() != MouseButton.PRIMARY) return;
         Point2D p = sceneToLocal(e.getSceneX(), e.getSceneY());
@@ -164,7 +146,6 @@ public class ParkingPane extends Pane {
         car.setLayoutY(p.getY() - car.getDragOffsetY());
     }
 
-    /** Кнопку отпустили: решаем, что произошло - въезд, выезд или возврат. */
     private void onReleased(CarView car, MouseEvent e) {
         if (e.getButton() != MouseButton.PRIMARY) return;
 
@@ -175,9 +156,8 @@ public class ParkingPane extends Pane {
         }
     }
 
-    // ===== БЛОК 7. Въезд и выезд =====
     private void tryEnter(CarView car) {
-        // Место выбираем по ЦЕНТРУ машины
+        // Место выбираем по центру машины
         double centerX = car.getLayoutX() + CarView.WIDTH / 2;
         double centerY = car.getLayoutY() + CarView.HEIGHT / 2;
         int spot = findSpotAt(centerX, centerY);
@@ -193,14 +173,13 @@ public class ParkingPane extends Pane {
             return;
         }
 
-        // Успех: выравниваем машину по месту
         car.setSpotNumber(spot);
         car.setHome(spotX(spot) + (SPOT_W - CarView.WIDTH) / 2,
                     spotY(spot) + (SPOT_H - CarView.HEIGHT) / 2);
         moveHome(car);
         infoPanel.showSpot(spot);
 
-        addCarToField(car.getFieldSlot()); // на поле появляется новая машина (снова 12)
+        addCarToField(car.getFieldSlot());
     }
 
     private void tryExit(CarView car) {
@@ -208,12 +187,12 @@ public class ParkingPane extends Pane {
                 car.getLayoutX(), car.getLayoutY(), CarView.WIDTH, CarView.HEIGHT);
 
         if (!fullyOutside) {
-            moveHome(car); // отпустили внутри парковки - возвращаем на своё место
+            moveHome(car);
             return;
         }
 
         ExitResult result = service.exit(car.getSpotNumber());
-        getChildren().remove(car); // машина уехала
+        getChildren().remove(car);
         infoPanel.showExit(result);
     }
 }
