@@ -13,12 +13,8 @@ import javafx.util.Duration;
 import parking.service.EventLogger;
 import parking.service.ParkingService;
 
-/**
+/*
  * Собирает главное окно из готовых частей и запускает таймер обновления.
- *
- *  ┌──────────── TopBar (счётчики, часы) ────────────┐
- *  │ ParkingPane (поле + парковка) │ InfoPanel+кнопки │
- *  ├─────────── logArea (сообщения) ─────────────────┤
  */
 public class MainWindow {
 
@@ -53,7 +49,7 @@ public class MainWindow {
         return root;
     }
 
-    /** Правая колонка: информация + кнопки перемотки для проверки длинных стоянок. */
+    /** правая колонка информация + кнопки перемотки для проверки длинных стоянок. */
     private VBox createRightColumn() {
         Button plusHour = new Button("+1 час");
         plusHour.setOnAction(e -> service.getClock().skip(java.time.Duration.ofHours(1)));
@@ -66,7 +62,7 @@ public class MainWindow {
         return box;
     }
 
-    /** Таймер: 10 раз в секунду обновляет экран и проверяет смену суток. */
+    /* таймер 10 раз в секунду обновляет экран и проверяет смену суток. */
     private void startTimer() {
         timer = new Timeline(new KeyFrame(Duration.millis(100), e -> tick()));
         timer.setCycleCount(Animation.INDEFINITE);
