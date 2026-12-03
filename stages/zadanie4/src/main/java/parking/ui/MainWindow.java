@@ -11,10 +11,6 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import parking.service.ParkingService;
 
-/**
- * Собирает главное окно и запускает таймер обновления.
- * Задание 3: добавились учебные часы (TopBar) и таймер.
- */
 public class MainWindow {
 
     private final ParkingService service;
@@ -40,7 +36,6 @@ public class MainWindow {
         return root;
     }
 
-    /** Правая колонка: информация + кнопки перемотки для проверки длинных стоянок. */
     private VBox createRightColumn() {
         Button plusHour = new Button("+1 час");
         plusHour.setOnAction(e -> service.getClock().skip(java.time.Duration.ofHours(1)));
@@ -53,7 +48,6 @@ public class MainWindow {
         return box;
     }
 
-    /** Таймер: 10 раз в секунду обновляет экран. */
     private void startTimer() {
         timer = new Timeline(new KeyFrame(Duration.millis(100), e -> tick()));
         timer.setCycleCount(Animation.INDEFINITE);
