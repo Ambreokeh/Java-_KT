@@ -13,9 +13,7 @@ import javafx.util.Duration;
 import parking.service.EventLogger;
 import parking.service.ParkingService;
 
-/*
- * Собирает главное окно из готовых частей и запускает таймер обновления.
- */
+// Собирает главное окно из готовых частей и запускает таймер обновления.
 public class MainWindow {
 
     private final ParkingService service;
