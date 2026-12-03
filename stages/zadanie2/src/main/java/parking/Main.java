@@ -6,7 +6,6 @@ import javafx.stage.Stage;
 import parking.service.ParkingService;
 import parking.ui.MainWindow;
 
-/** Точка входа. Задание 2: добавился ParkingService (въезд и выезд). */
 public class Main extends Application {
 
     @Override
