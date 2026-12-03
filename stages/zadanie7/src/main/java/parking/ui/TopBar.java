@@ -12,9 +12,6 @@ import parking.model.Statistics;
 import parking.service.TimeFormat;
 import parking.service.ParkingService;
 
-/**
- * Верхняя строка: счётчики и выручка слева, учебные дата и время справа.
- */
 public class TopBar extends HBox {
 
     private final ParkingService service;
